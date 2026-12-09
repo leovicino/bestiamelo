@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BESTIAMELO!!!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festa di Natale tra amici, carte sul tavolo, chiaro a mezzanotte
+   IDEA: un biglietto di auguri: rosso, oro, abete, neve che scende
+   PICTURE: la lista dei giocatori come fiche dorate, saldi grandi
+   COLOUR and TYPE: rosso natale, verde abete, oro; Mountains of Christmas per il titolo, Rubik
+   LAYOUT: una colonna da 560px; schermate: scelta, offline, online, partita, stanza */
+:root{color-scheme:light dark;--bg:light-dark(#a3161a,#3d0a0c);--card:light-dark(#fffaf3,#1d1415);--ink:light-dark(#2a1212,#f6ece6);--mute:light-dark(#7a6461,#b9a39f);--line:light-dark(#efe2d6,#3a2a2a);--win:light-dark(#17683f,#5cd08f);--loss:light-dark(#b3161b,#ff7a70);--gold:#e8b647;--pine:#17683f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,rgba(255,255,255,.12),transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:18px 14px 60px}
+button,input{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:12px;border:0;cursor:pointer;padding:0 16px;font-weight:500}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.box{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,105vh,0)}}
+</style>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="wrap">
+<style>
+h1{font-family:'Mountains of Christmas',cursive;color:#fff;font-size:clamp(38px,10vw,54px);line-height:1;margin:0 0 14px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+h1 svg{width:.7em;height:.7em;vertical-align:-.05em;margin-left:6px}
+.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.prim{background:var(--gold);color:#3a2600}
+.pine{background:var(--pine);color:#fff}
+.back{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);margin-bottom:12px}
+.vt{color:#fff;font-size:24px;line-height:1.2;margin:0 0 12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1415;color:#fff;padding:10px 16px;border-radius:12px;z-index:9;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.f{display:flex;gap:8px;flex-wrap:wrap}
+.f input{flex:1 1 160px;height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:transparent;color:var(--ink)}
+.f .cd{text-transform:uppercase;letter-spacing:2px;font-weight:500}
+.lbl{font-size:14px;color:var(--mute);margin:0 0 8px}
+.err{color:var(--loss);font-size:14px;margin:8px 0 0}
+.stack{display:grid;gap:12px}
+h3{margin:0 0 10px;font-size:20px;line-height:1.2}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<h1>BESTIAMELO!!!<svg viewBox="0 0 24 24"><path d="M12 1l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 15.4 6.1 19.1l1.7-6.7L2.5 7.9l6.9-.5z" fill="#e8b647"/></svg></h1>
+
+<!-- ===== SCELTA ===== -->
+<style>
+.modes{display:grid;gap:14px}
+.mode{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--card);color:var(--ink);padding:20px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.25);min-height:110px}
+.mode svg{width:56px;height:56px;flex:none}
+.mode b{display:block;font-size:22px}
+.mode span{color:var(--mute);font-size:15px}
+</style>
+<section id="vHome">
+  <div class="modes">
+    <button class="mode" data-go="offList">
+      <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#17683f"/><rect x="17" y="12" width="22" height="30" rx="3" fill="#fffaf3"/><path d="M28 20l3 6h-6z" fill="#b3161b"/><circle cx="28" cy="33" r="3" fill="#b3161b"/></svg>
+      <div><b>Offline</b><span>Un solo telefono: crei la partita e tieni tu i conti di tutti.</span></div>
+    </button>
+    <button class="mode" data-go="onList">
+      <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#e8b647"/><circle cx="20" cy="24" r="6" fill="#fffaf3"/><circle cx="36" cy="24" r="6" fill="#fffaf3"/><path d="M9 42c2-8 20-8 22 0zM25 42c2-8 20-8 22 0z" fill="#fffaf3"/></svg>
+      <div><b>Online</b><span>Crei una stanza con un codice: ogni amico entra dal suo telefono e segna i suoi soldi.</span></div>
+    </button>
+  </div>
+</section>
+
+<!-- ===== OFFLINE: ELENCO ===== -->
+<style>
+.gl{margin:0;padding:0;list-style:none}
+.gl button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;color:var(--ink);padding:12px 4px;border-top:1px solid var(--line);border-radius:0;text-align:left}
+.gl small{display:block;color:var(--mute);font-size:13px}
+.gl .arrow{color:var(--mute);font-size:22px}
+.mine{border-top:6px solid var(--pine)}
+</style>
+<section id="vOffList" hidden>
+  <button class="back" data-go="home">← Indietro</button>
+  <h2 class="vt">Partite offline</h2>
+  <div class="stack">
+    <button class="prim" style="min-height:56px;font-size:18px" id="offNew">Nuova partita</button>
+    <section class="box mine"><h3>Le mie partite offline</h3><ul class="gl" id="offGl"></ul>
+      <p class="note">Salvate solo su questo dispositivo.</p></section>
+  </div>
+</section>
+
+<!-- ===== ONLINE: ELENCO ===== -->
+<section id="vOnList" hidden>
+  <button class="back" data-go="home">← Indietro</button>
+  <h2 class="vt">Stanze online</h2>
+  <p id="offlineWarn" class="box" style="margin:0 0 12px" hidden>La modalità online non è ancora attiva su questo sito. Puoi comunque usare la modalità offline.</p>
+  <div class="stack" id="onForms">
+    <form class="box" id="createf" autocomplete="off" style="border-top:6px solid var(--gold)">
+      <h3>Crea una stanza</h3>
+      <div class="f"><input name="me" placeholder="Il tuo nome" maxlength="24" aria-label="Il tuo nome"><button class="prim" type="submit">Crea</button></div>
+      <p class="err" hidden></p>
+    </form>
+    <form class="box" id="joinf" autocomplete="off" style="border-top:6px solid var(--pine)">
+      <h3>Entra in una stanza</h3>
+      <div class="f"><input class="cd" name="code" placeholder="Codice" maxlength="9" aria-label="Codice stanza"><input name="me" placeholder="Il tuo nome" maxlength="24" aria-label="Il tuo nome"><button class="pine" type="submit">Entra</button></div>
+      <p class="err" hidden></p>
+    </form>
+    <section class="box mine"><h3>Le mie stanze</h3><ul class="gl" id="onGl"></ul></section>
+  </div>
+</section>
+
+<!-- ===== PARTITA / STANZA ===== -->
+<style>
+.codebox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:6px solid var(--gold);margin-bottom:12px}
+.codebox b{font-size:26px;letter-spacing:3px}
+.codebox .lbl{margin:0}
+.add{border-top:6px solid var(--pine)}
+.list{margin-top:14px;display:grid;gap:10px}
+.pl{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.pl.me{outline:3px solid var(--gold)}
+.row{display:flex;align-items:center;gap:12px;width:100%;background:none;color:var(--ink);padding:12px 16px;min-height:64px;text-align:left;border-radius:0}
+.chip{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;border:3px dashed var(--gold)}
+.nm{flex:1;font-size:18px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
+.bal{font-size:24px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pos{color:var(--win)}.neg{color:var(--loss)}.zero{color:var(--mute)}
+.panel{border-top:1px dashed var(--line);padding:14px 16px 16px}
+.amt{display:flex;gap:8px;align-items:center}
+.amt input{flex:1;height:52px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:22px;font-weight:500;background:transparent;color:var(--ink);text-align:center}
+.minus{background:var(--loss);color:#fff;font-size:24px;width:64px;height:52px}
+.plus{background:var(--win);color:#fff;font-size:24px;width:64px;height:52px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick button{background:var(--line);color:var(--ink);min-width:52px;padding:0 10px}
+.hist{margin:8px 0 0;padding:0;list-style:none;max-height:260px;overflow-y:auto}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hist .t{color:var(--mute);font-size:14px}
+.hist b{white-space:nowrap}
+.hh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mute)}
+.link{background:none;color:var(--mute);padding:0 6px;min-height:36px;font-size:14px;text-decoration:underline}
+.close{width:100%;margin-top:10px;background:var(--line);color:var(--ink)}
+.empty{color:#fff;opacity:.9;text-align:center;padding:24px 10px}
+.tot{margin-top:18px;border-top:6px solid var(--gold)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cell{border-radius:14px;padding:12px;background:var(--line)}
+.cell span{display:block;font-size:14px;color:var(--mute)}
+.cell b{font-size:clamp(22px,7vw,30px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cell small{display:block;font-size:13px;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.verdict{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-weight:500}
+.ok{background:color-mix(in srgb,var(--win) 15%,transparent);color:var(--win)}
+.ko{background:color-mix(in srgb,var(--loss) 15%,transparent);color:var(--loss)}
+.pay{margin:6px 0 0;padding:0;list-style:none}
+.pay li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.pay b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sub{font-size:14px;color:var(--mute);margin:14px 0 0}
+.foot{display:grid;gap:8px;margin-top:18px}
+</style>
+<section id="vGame" hidden>
+  <button class="back" id="gBack">← Indietro</button>
+  <h2 class="vt" id="gname"></h2>
+  <div class="box codebox" id="codebox" hidden>
+    <div><p class="lbl">Codice stanza, mandalo agli amici</p><b id="gcode"></b></div>
+    <button class="prim" id="copy">Copia codice</button>
+  </div>
+  <form class="box add f" id="addf" autocomplete="off">
+    <input id="name" placeholder="Nome giocatore" maxlength="24" aria-label="Nome giocatore">
+    <button class="prim" type="submit">Aggiungi</button>
+  </form>
+  <div class="list" id="list"></div>
+  <section class="box tot" id="tot" hidden>
+    <h3>Chiusura conti</h3>
+    <div class="cmp">
+      <div class="cell"><span>Totale perso</span><b class="neg" id="tl"></b><small id="tln"></small></div>
+      <div class="cell"><span>Totale vinto</span><b class="pos" id="tw"></b><small id="twn"></small></div>
+    </div>
+    <p class="verdict" id="vd"></p>
+    <p class="sub" id="psub">Chi paga chi</p>
+    <ul class="pay" id="pay"></ul>
+  </section>
+  <div class="foot">
+    <button class="back" id="gBack2" style="margin:0">← Indietro</button>
+    <button class="link" id="gDel" style="color:#fff"></button>
+  </div>
+</section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:20px;z-index:5}
+.dlg.on{display:grid}
+.dlg .box{max-width:340px;width:100%}
+.dlg p{margin:0 0 14px}
+.btns{display:flex;gap:8px;justify-content:flex-end}
+.btns .no{background:var(--line);color:var(--ink)}
+.btns .yes{background:var(--loss);color:#fff}
+</style>
+<div class="dlg" id="dlg"><div class="box"><p id="dmsg"></p><div class="btns"><button class="no" id="dno">Annulla</button><button class="yes" id="dyes">Conferma</button></div></div></div>
+<div class="toast" id="toast" hidden></div>
+</div>
+
+<script type="module">
+/* ============================================================
+   INCOLLA QUI LA CONFIGURAZIONE DI FIREBASE (passo 3 della guida)
+   ============================================================ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBF7fcpo7InPxmn2UCb5fRbTdyIFOBSCZ4",
+  authDomain: "bestia-58bee.firebaseapp.com",
+  projectId: "bestia-58bee",
+  storageBucket: "bestia-58bee.firebasestorage.app",
+  messagingSenderId: "42868863306",
+  appId: "1:42868863306:web:3a6a01feb1a465769611b3"
+};
+/* ============================================================ */
+
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,collection,getDoc,getDocs,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+{
+const OFF='bestia-offline-v1',ROOMS='bestia-stanze-v1',MYNAME='bestia-nome-v1';
+const COLS=['#b3161b','#17683f','#1f4e8c','#8a5a00','#6a1b9a','#00796b','#ad1457','#4e342e'];
+const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=n=>Math.round(n*100)/100;
+const num=n=>Math.abs(r2(n)).toLocaleString('it-IT',{minimumFractionDigits:r2(n)%1?2:0,maximumFractionDigits:2})+' €';
+const eur=n=>{const v=r2(n);return v?(v>0?'+':'−')+num(v):'0 €'};
+const cls=n=>r2(n)>0?'pos':r2(n)<0?'neg':'zero';
+const bal=p=>r2((p.hist||[]).reduce((a,h)=>a+(+h.v||0),0));
+const tm=ts=>new Date(ts).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+const dayName=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const mkCode=()=>{const a=new Uint32Array(8);crypto.getRandomValues(a);return Array.from(a,x=>AB[x%AB.length]).join('')};
+const fmt=c=>c.slice(0,4)+'-'+c.slice(4);
+const clean=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const hist=a=>(a||[]).map(h=>({v:+h.v||0,t:+h.t||0}));
+const gameName=(list,day)=>{const n=list.filter(g=>g.day===day).length;return 'Bestia del '+dayName(new Date())+(n?` (${n+1})`:'')};
+
+$('snow').innerHTML=Array.from({length:40},()=>{const s=2+Math.random()*5;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s"></i>`}).join('');
+
+let view='home',cur=null,open=null,db=null,dbState='loading';
+let offGames=ls.get(OFF,[]);                 /* partite offline */
+let myRooms=ls.get(ROOMS,{});                /* codice -> {me, created} */
+const rooms={},players={},subs={};           /* dati stanze online */
+
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,3200)}
+const saveOff=()=>ls.set(OFF,offGames);
+const saveRooms=()=>ls.set(ROOMS,myRooms);
+function go(v,id){view=v;cur=id||null;open=null;render();window.scrollTo(0,0)}
+
+/* ---------- online ---------- */
+const wrapDoc=s=>({exists:s.exists(),data:()=>s.data()});
+const roomDoc=c=>{const r=doc(db,'stanze',c);return {onSnapshot:(f,e)=>onSnapshot(r,s=>f(wrapDoc(s)),e),set:d=>setDoc(r,d),get:async()=>wrapDoc(await getDoc(r))}};
+const plCol=c=>{const r=collection(db,'stanze',c,'giocatori');return {onSnapshot:(f,e)=>onSnapshot(r,s=>f({docs:s.docs}),e),get:()=>getDocs(r),doc:id=>({set:d=>setDoc(doc(db,'stanze',c,'giocatori',id),d)})}};
+function listen(code){
+  if(subs[code]||!db)return;
+  subs[code]=[
+    roomDoc(code).onSnapshot(s=>{if(s.exists){const x=s.data();rooms[code]={name:String(x.name||'Bestia'),day:String(x.day||''),created:+x.created||0}}render()},()=>{}),
+    plCol(code).onSnapshot(s=>{players[code]=s.docs.map(d=>{const x=d.data();return {id:d.id,name:String(x.name||'?'),joined:+x.joined||0,hist:hist(x.hist)}}).sort((a,b)=>a.joined-b.joined);render()},()=>{})
+  ];
+}
+async function writeMe(code,p){
+  try{await plCol(code).doc(p.id).set({name:p.name,joined:p.joined,hist:p.hist});return true}
+  catch(e){toast('Non è stato possibile salvare. Controlla la connessione e riprova.');return false}
+}
+function formErr(f,t){const e=f.querySelector('.err');e.textContent=t||'';e.hidden=!t}
+
+async function enterRoom(code,name,f){
+  const ps=(await plCol(code).get()).docs.map(d=>({id:d.id,name:String(d.data().name||''),joined:+d.data().joined||0,hist:hist(d.data().hist)}));
+  const same=ps.find(p=>p.name.trim().toLowerCase()===name.toLowerCase());
+  const done=id=>{myRooms[code]={me:id,created:Date.now()};saveRooms();ls.set(MYNAME,name);listen(code);go('room',code)};
+  if(same){ask(`In questa stanza c'è già “${same.name}”. Sei tu? Se sì, rientri con i tuoi conti; altrimenti scegli un altro nome.`,()=>done(same.id),'Sono io');return}
+  const me={id:uid(),name,joined:Date.now(),hist:[]};
+  if(await writeMe(code,me))done(me.id);
+}
+
+$('createf').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,name=f.me.value.trim();formErr(f);
+  if(!db){formErr(f,'La modalità online non è disponibile.');return}
+  if(!name){formErr(f,'Scrivi il tuo nome.');return}
+  const code=mkCode(),day=ymd(new Date());
+  const known=Object.keys(myRooms).map(c=>rooms[c]).filter(Boolean);
+  try{await roomDoc(code).set({name:gameName(known,day),day,created:Date.now()})}catch(err){formErr(f,'Non è stato possibile creare la stanza. Controlla la connessione e riprova.');return}
+  await enterRoom(code,name,f);
+});
+$('joinf').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,code=clean(f.code.value),name=f.me.value.trim();formErr(f);
+  if(!db){formErr(f,'La modalità online non è disponibile.');return}
+  if(code.length!==8){formErr(f,'Il codice ha 8 caratteri, per esempio K3X9-Q2MP.');return}
+  if(!name){formErr(f,'Scrivi il tuo nome.');return}
+  if(myRooms[code]){go('room',code);return}
+  try{const s=await roomDoc(code).get();if(!s.exists){formErr(f,'Nessuna stanza con questo codice.');return}
+    const x=s.data();rooms[code]={name:String(x.name||'Bestia'),day:String(x.day||''),created:+x.created||0};
+    f.code.value='';await enterRoom(code,name,f);
+  }catch(err){formErr(f,'Non riesco a entrare. Riprova.')}
+});
+
+/* ---------- dati della schermata partita ---------- */
+function ctx(){
+  if(view==='off'){const g=offGames.find(x=>x.id===cur);return g&&{name:g.name,players:g.players,can:()=>true,code:null}}
+  if(view==='room'){const me=myRooms[cur]?.me;const r=rooms[cur];return {name:r?r.name:'Caricamento…',players:players[cur]||[],can:id=>id===me,me,code:cur}}
+}
+function changePlayer(pid,fn){
+  if(view==='off'){const g=offGames.find(x=>x.id===cur);const p=g.players.find(x=>x.id===pid);fn(p);saveOff();render();return}
+  if(view==='room'){if(pid!==myRooms[cur]?.me)return;const p=(players[cur]||[]).find(x=>x.id===pid);if(!p)return;
+    const c={...p,hist:p.hist.slice()};fn(c);players[cur]=players[cur].map(x=>x.id===pid?c:x);render();writeMe(cur,c)}
+}
+
+/* ---------- disegno ---------- */
+function renderLists(){
+  const og=offGames.slice().sort((a,b)=>b.created-a.created);
+  $('offGl').innerHTML=og.length?og.map(g=>`<li><button data-off="${esc(g.id)}"><span>${esc(g.name)}<small>${g.players.length} giocatori</small></span><span class="arrow">›</span></button></li>`).join(''):'<li class="note" style="margin:0">Nessuna partita offline.</li>';
+  const codes=Object.keys(myRooms).sort((a,b)=>(rooms[b]?.created||0)-(rooms[a]?.created||0));
+  $('onGl').innerHTML=codes.length?codes.map(c=>{const r=rooms[c],ps=players[c]||[],me=ps.find(p=>p.id===myRooms[c].me);
+    return `<li><button data-room="${esc(c)}"><span>${esc(r?r.name:'Stanza '+fmt(c))}<small>${fmt(c)} · ${ps.length} giocatori${me?' · il tuo saldo '+eur(bal(me)):''}</small></span><span class="arrow">›</span></button></li>`}).join(''):'<li class="note" style="margin:0">Nessuna stanza. Creane una o entra con un codice.</li>';
+  $('offlineWarn').hidden=dbState!=='none';
+  const nm=ls.get(MYNAME,'');document.querySelectorAll('#onForms input[name=me]').forEach(i=>{if(!i.value&&nm)i.value=nm});
+}
+
+function renderGame(){
+  const c=ctx();
+  if(!c){go('home');return}
+  $('gname').textContent=c.name;
+  $('codebox').hidden=!c.code;if(c.code)$('gcode').textContent=fmt(c.code);
+  $('addf').hidden=view!=='off';
+  $('gDel').textContent=view==='off'?'Elimina questa partita':'Esci dalla stanza';
+  const ps=c.players;
+  $('list').innerHTML=!ps.length?`<div class="empty">${view==='off'?'Aggiungi i nomi dei giocatori.':'Caricamento giocatori…'}</div>`:ps.map((p,i)=>{
+    const b=bal(p),op=open===p.id,h=p.hist,can=c.can(p.id),isMe=view==='room'&&p.id===c.me;
+    return `<div class="pl${isMe?' me':''}"><button class="row" data-tog="${esc(p.id)}" aria-expanded="${op}">
+      <span class="chip" style="background:${COLS[i%COLS.length]}">${esc(p.name.charAt(0).toUpperCase())}</span>
+      <span class="nm">${esc(p.name)}${isMe?'<small>tu</small>':''}</span><span class="bal ${cls(b)}">${eur(b)}</span></button>
+      ${op?`<div class="panel">
+        ${can?`<div class="amt"><button class="minus" data-m="-1" aria-label="Sottrai">−</button>
+        <input id="amt" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Importo €" aria-label="Importo in euro">
+        <button class="plus" data-m="1" aria-label="Aggiungi">+</button></div>
+        <div class="quick">${[0.5,1,2,3,5,10,20].map(q=>`<button data-q="${q}">${String(q).replace('.',',')} €</button>`).join('')}</div>`:''}
+        <div class="hh"><span>Cronologia di ${esc(p.name)} (${h.length})</span><span>${can&&h.length?'<button class="link" data-undo>Annulla ultimo</button>':''}${view==='off'?'<button class="link" data-del>Rimuovi</button>':''}</span></div>
+        <ul class="hist">${h.length?h.slice().reverse().map(x=>`<li><span class="t">${tm(x.t)}</span><b class="${cls(x.v)}">${eur(x.v)}</b></li>`).join(''):'<li><span class="t">Nessun movimento</span></li>'}</ul>
+        <button class="close" data-close>▲ Chiudi</button>
+      </div>`:''}</div>`}).join('');
+  renderTot(ps);
+}
+
+function renderTot(ps){
+  const box=$('tot');
+  if(!ps.length){box.hidden=true;return}
+  box.hidden=false;
+  const L=ps.filter(p=>bal(p)<0),W=ps.filter(p=>bal(p)>0);
+  const lost=r2(-L.reduce((a,p)=>a+bal(p),0)),won=r2(W.reduce((a,p)=>a+bal(p),0));
+  $('tl').textContent=num(lost);$('tw').textContent=num(won);
+  $('tln').textContent=L.length?L.map(p=>p.name).join(', '):'Nessuno';
+  $('twn').textContent=W.length?W.map(p=>p.name).join(', '):'Nessuno';
+  const d=r2(won-lost),vd=$('vd');
+  if(!lost&&!won){vd.className='verdict ok';vd.textContent='Ancora nessun movimento.'}
+  else if(!d){vd.className='verdict ok';vd.textContent='I conti tornano: chi ha perso deve dare esattamente quanto hanno vinto gli altri.'}
+  else{vd.className='verdict ko';vd.textContent=`I conti non tornano: ${d>0?'i vincitori hanno '+num(d)+' in più':'mancano '+num(-d)+' ai vincitori'} rispetto a quanto hanno perso gli altri. Controllate le cronologie.`}
+  const deb=L.map(p=>({n:p.name,a:-bal(p)})),cre=W.map(p=>({n:p.name,a:bal(p)})),out=[];
+  let i=0,j=0;
+  while(i<deb.length&&j<cre.length){const x=r2(Math.min(deb[i].a,cre[j].a));if(x>0)out.push([deb[i].n,cre[j].n,x]);deb[i].a=r2(deb[i].a-x);cre[j].a=r2(cre[j].a-x);if(deb[i].a<=0)i++;if(cre[j].a<=0)j++}
+  $('psub').hidden=!out.length||!!d;
+  $('pay').innerHTML=d?'':out.map(o=>`<li><span>${esc(o[0])} → ${esc(o[1])}</span><b>${num(o[2])}</b></li>`).join('');
+}
+
+function render(){
+  $('vHome').hidden=view!=='home';$('vOffList').hidden=view!=='offList';$('vOnList').hidden=view!=='onList';
+  $('vGame').hidden=view!=='off'&&view!=='room';
+  if(view==='offList'||view==='onList')renderLists();
+  if(view==='off'||view==='room')renderGame();
+}
+
+/* ---------- azioni ---------- */
+let onYes=null;
+function ask(msg,fn,yes){$('dmsg').textContent=msg;$('dyes').textContent=yes||'Conferma';onYes=fn;$('dlg').classList.add('on')}
+$('dno').onclick=()=>$('dlg').classList.remove('on');
+$('dyes').onclick=()=>{$('dlg').classList.remove('on');onYes&&onYes()};
+
+function move(sign){
+  const inp=$('amt');const v=parseFloat(String(inp.value).replace(',','.'));
+  if(!(v>0)){inp.focus();return}
+  changePlayer(open,p=>p.hist.push({v:sign*r2(v),t:Date.now()}));
+  setTimeout(()=>{const i=$('amt');if(i)i.focus()},0);
+}
+$('offNew').onclick=()=>{const day=ymd(new Date());const g={id:uid(),day,created:Date.now(),name:gameName(offGames,day),players:[]};offGames.push(g);saveOff();go('off',g.id)};
+const backFromGame=()=>go(view==='off'?'offList':'onList');
+$('gBack').onclick=$('gBack2').onclick=backFromGame;
+$('gDel').onclick=()=>{
+  if(view==='off')ask('Eliminare questa partita offline? Non si può annullare.',()=>{offGames=offGames.filter(g=>g.id!==cur);saveOff();go('offList')},'Elimina');
+  else ask('Uscire dalla stanza? I tuoi conti restano visibili agli altri e puoi rientrare con il codice e lo stesso nome.',()=>{delete myRooms[cur];saveRooms();go('onList')},'Esci');
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(fmt(cur));toast('Codice copiato')}catch(e){toast('Il codice è '+fmt(cur))}};
+$('addf').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('name'),v=n.value.trim();if(!v)return;
+  const g=offGames.find(x=>x.id===cur);g.players.push({id:uid(),name:v,hist:[]});saveOff();n.value='';render();n.focus();
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go){go(t.dataset.go);return}
+  if(t.dataset.off){go('off',t.dataset.off);return}
+  if(t.dataset.room){listen(t.dataset.room);go('room',t.dataset.room);return}
+  if(t.dataset.tog){open=open===t.dataset.tog?null:t.dataset.tog;render();return}
+  if('close' in t.dataset){open=null;render();return}
+  if(t.dataset.m){move(+t.dataset.m);return}
+  if(t.dataset.q){$('amt').value=t.dataset.q;return}
+  if('undo' in t.dataset){changePlayer(open,p=>p.hist.pop());return}
+  if('del' in t.dataset&&view==='off'){const g=offGames.find(x=>x.id===cur),p=g.players.find(x=>x.id===open);
+    ask(`Rimuovere ${p.name} e la sua cronologia?`,()=>{g.players=g.players.filter(x=>x!==p);open=null;saveOff();render()},'Rimuovi')}
+});
+$('vGame').addEventListener('keydown',e=>{if(e.target.id==='amt'&&e.key==='Enter'){e.preventDefault();move(1)}});
+
+render();
+try{
+  if(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.projectId){db=getFirestore(initializeApp(FIREBASE_CONFIG));dbState='ok';Object.keys(myRooms).forEach(listen)}
+  else dbState='none';
+}catch(e){db=null;dbState='none'}
+render();
+}
+</script>
+</body>
+</html>
