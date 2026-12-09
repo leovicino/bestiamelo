@@ -62,16 +62,18 @@ h3{margin:0 0 10px;font-size:20px;line-height:1.2}
 @keyframes tw{50%{opacity:.35;box-shadow:none}}
 .hero{position:relative;height:clamp(190px,46vw,240px);margin:4px 0 8px}
 .fan{position:absolute;left:50%;bottom:18px;width:0;height:0}
-.card{position:absolute;left:-46px;bottom:0;width:92px;height:130px;border-radius:10px;background:#fffaf3;box-shadow:0 8px 18px rgba(0,0,0,.35);transform-origin:50% 115%;display:grid;place-items:center;font:700 44px/1 Rubik,sans-serif;animation:fanin .9s cubic-bezier(.2,.8,.2,1.2) backwards}
-.card::before,.card::after{content:attr(data-v);position:absolute;font-size:16px;line-height:1}
-.card::before{top:8px;left:9px}.card::after{bottom:8px;right:9px;transform:rotate(180deg)}
-.card.r{color:#b3161b}.card.k{color:#1d1415}
-.c1{--r:-30deg;animation-delay:.05s}.c2{--r:-10deg;animation-delay:.15s}.c3{--r:10deg;animation-delay:.25s}.c4{--r:30deg;animation-delay:.35s}
-.card{transform:rotate(var(--r))}
-@keyframes fanin{from{transform:rotate(0) translateY(30px);opacity:0}}
-.hero:hover .card,.hero:active .card{transform:rotate(calc(var(--r)*1.25)) translateY(-6px);transition:transform .3s}
+.card{position:absolute;left:-46px;bottom:0;width:92px;height:136px;border-radius:9px;background:#fffaf3;box-shadow:0 8px 18px rgba(0,0,0,.35);transform-origin:50% 115%;padding:6px;animation:fanin .9s cubic-bezier(.2,.8,.2,1.2) backwards}
+.card .in{position:relative;width:100%;height:100%;border:2px solid #b3161b;border-radius:5px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(179,22,27,.05) 6px 7px)}
+.card .in svg{width:58px;height:86px}
+.card .n{position:absolute;font:700 13px/1 Rubik,sans-serif;color:#1d1415}
+.card .n.t{top:4px;left:5px}.card .n.b{bottom:4px;right:5px;transform:rotate(180deg)}
+.card .fig{position:absolute;bottom:4px;left:6px;text-align:left;font:700 9px/1 Rubik,sans-serif;letter-spacing:1px;color:#b3161b}
+.c1{--r:-16deg;--x:-84px;--y:14px;animation-delay:.05s}.c2{--r:-5deg;--x:-28px;--y:0px;animation-delay:.15s}.c3{--r:5deg;--x:28px;--y:0px;animation-delay:.25s}.c4{--r:16deg;--x:84px;--y:14px;animation-delay:.35s}
+.card{transform:translate(var(--x),var(--y)) rotate(var(--r));transform-origin:50% 100%}
+@keyframes fanin{from{transform:translate(0,30px) rotate(0);opacity:0}}
+.hero:hover .card,.hero:active .card{transform:translate(calc(var(--x)*1.1),calc(var(--y) - 8px)) rotate(calc(var(--r)*1.2));transition:transform .3s}
 .coin{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b8,#e8b647 45%,#a8741a);box-shadow:0 4px 8px rgba(0,0,0,.3);display:grid;place-items:center;font:700 16px/1 Rubik,sans-serif;color:#6b4400;animation:bob 3s ease-in-out infinite}
-.coin.a{left:9%;top:24%}.coin.b{right:10%;top:12%;animation-delay:1s;width:28px;height:28px;font-size:13px}.coin.c{right:20%;bottom:6%;animation-delay:2s}
+.coin.a{left:4%;top:2%}.coin.b{right:10%;top:12%;animation-delay:1s;width:28px;height:28px;font-size:13px}.coin.c{right:20%;bottom:6%;animation-delay:2s}
 @keyframes bob{50%{transform:translateY(-10px) rotate(12deg)}}
 .tag{color:#fff;text-align:center;margin:0 0 16px;font-size:17px;opacity:.95}
 .tag b{color:var(--gold)}
@@ -98,11 +100,19 @@ h3{margin:0 0 10px;font-size:20px;line-height:1.2}
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="hero" aria-hidden="true">
     <span class="coin a">€</span><span class="coin b">€</span><span class="coin c">€</span>
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <symbol id="denaro" viewBox="0 0 60 90"><circle cx="30" cy="45" r="24" fill="#e8b647" stroke="#8a5a00" stroke-width="2"/><circle cx="30" cy="45" r="16" fill="none" stroke="#8a5a00" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="30" cy="45" r="9" fill="#b3161b"/><path d="M30 38l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z" fill="#ffe9a8"/></symbol>
+        <symbol id="coppa" viewBox="0 0 60 90"><path d="M14 20h32c0 16-7 26-16 27-9-1-16-11-16-27z" fill="#e8b647" stroke="#8a5a00" stroke-width="2"/><path d="M14 20h32" stroke="#b3161b" stroke-width="4"/><rect x="27" y="47" width="6" height="16" fill="#1f4e8c"/><circle cx="30" cy="52" r="4" fill="#b3161b"/><path d="M17 72c3-8 23-8 26 0z" fill="#e8b647" stroke="#8a5a00" stroke-width="2"/></symbol>
+        <symbol id="bastone" viewBox="0 0 60 90"><path d="M24 80l8-70c6 0 9 4 8 9l-8 61z" fill="#17683f" stroke="#0d3d24" stroke-width="2"/><circle cx="37" cy="26" r="3" fill="#8a5a00"/><circle cx="33" cy="44" r="3" fill="#8a5a00"/><circle cx="30" cy="62" r="3" fill="#8a5a00"/><path d="M40 14l6-5M38 36l7-3M34 54l7-2" stroke="#17683f" stroke-width="3" stroke-linecap="round"/></symbol>
+        <symbol id="spada" viewBox="0 0 60 90"><path d="M30 6l5 10v46h-10V16z" fill="#82b1ff" stroke="#1f4e8c" stroke-width="2"/><path d="M30 12v48" stroke="#fffaf3" stroke-width="1.5"/><rect x="16" y="62" width="28" height="6" rx="3" fill="#e8b647" stroke="#8a5a00" stroke-width="1.5"/><rect x="27" y="68" width="6" height="12" fill="#b3161b"/><circle cx="30" cy="84" r="4" fill="#e8b647" stroke="#8a5a00" stroke-width="1.5"/></symbol>
+      </defs>
+    </svg>
     <div class="fan">
-      <div class="card r c1" data-v="A">♥</div>
-      <div class="card k c2" data-v="K">♠</div>
-      <div class="card r c3" data-v="Q">♦</div>
-      <div class="card k c4" data-v="J">♣</div>
+      <div class="card c1"><div class="in"><span class="n t">1</span><svg><use href="#denaro"/></svg><span class="n b">1</span></div></div>
+      <div class="card c2"><div class="in"><span class="n t">10</span><svg><use href="#coppa"/></svg><span class="fig">RE</span></div></div>
+      <div class="card c3"><div class="in"><span class="n t">9</span><svg><use href="#bastone"/></svg><span class="fig">CAVALLO</span></div></div>
+      <div class="card c4"><div class="in"><span class="n t">8</span><svg><use href="#spada"/></svg><span class="fig">FANTE</span></div></div>
     </div>
   </div>
   <p class="tag">Mischiate le carte: ai <b>conti</b> ci pensa BESTIAMELO.</p>
