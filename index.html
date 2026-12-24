@@ -228,15 +228,12 @@ h3{margin:0 0 10px;font-size:20px;line-height:1.2}
 .bal{font-size:24px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pos{color:var(--win)}.neg{color:var(--loss)}.zero{color:var(--mute)}
 .panel{border-top:1px dashed var(--line);padding:14px 16px 16px}
-.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
-.pick button{background:var(--line);color:var(--ink);height:52px;min-width:72px;font-size:17px;font-weight:700}
-.pick output{text-align:center;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt{display:flex;gap:8px;align-items:center}
+.amt input{flex:1;height:52px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:22px;font-weight:500;background:transparent;color:var(--ink);text-align:center}
+.minus{background:var(--loss);color:#fff;font-size:24px;width:64px;height:52px}
+.plus{background:var(--win);color:#fff;font-size:24px;width:64px;height:52px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .quick button{background:var(--line);color:var(--ink);min-width:52px;padding:0 10px}
-.quick button.on{background:var(--gold);color:#3a2600}
-.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
-.act button{height:56px;color:#fff;font-size:17px;font-weight:700}
-.minus{background:var(--loss)}.plus{background:var(--win)}
 .hist{margin:8px 0 0;padding:0;list-style:none;max-height:260px;overflow-y:auto}
 .hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .hist .t{color:var(--mute);font-size:14px}
@@ -437,11 +434,10 @@ function renderGame(){
       <span class="chip" style="background:${COLS[i%COLS.length]}">${esc(p.name.charAt(0).toUpperCase())}</span>
       <span class="nm">${esc(p.name)}${isMe?'<small>tu</small>':''}</span><span class="bal ${cls(b)}">${eur(b)}</span></button>
       ${op?`<div class="panel">
-        ${can?`<div class="pick"><button data-step="-0.5" aria-label="Diminuisci di 50 centesimi">−0,50</button>
-        <output aria-live="polite">${num(amt)}</output>
-        <button data-step="0.5" aria-label="Aumenta di 50 centesimi">+0,50</button></div>
-        <div class="quick">${[0.5,1,1.5,3,4.5,6,7.5,9,10.5].map(q=>`<button data-q="${q}" class="${q===amt?'on':''}">${num(q)}</button>`).join('')}</div>
-        <div class="act"><button class="minus" data-m="-1">Perde −${num(amt)}</button><button class="plus" data-m="1">Vince +${num(amt)}</button></div>`:''}
+        ${can?`<div class="amt"><button class="minus" data-m="-1" aria-label="Sottrai">−</button>
+        <input id="amt" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Importo €" aria-label="Importo in euro">
+        <button class="plus" data-m="1" aria-label="Aggiungi">+</button></div>
+        <div class="quick">${[0.5,1,1.5,3,4.5,6,7.5,9,10.5].map(q=>`<button data-q="${q}">${String(q).replace('.',',')} €</button>`).join('')}</div>`:''}
         <div class="hh"><span>Cronologia di ${esc(p.name)} (${h.length})</span><span>${can&&h.length?'<button class="link" data-undo>Annulla ultimo</button>':''}${view==='off'?'<button class="link" data-del>Rimuovi</button>':''}</span></div>
         <ul class="hist">${h.length?h.slice().reverse().map(x=>`<li><span class="t">${tm(x.t)}</span><b class="${cls(x.v)}">${eur(x.v)}</b></li>`).join(''):'<li><span class="t">Nessun movimento</span></li>'}</ul>
         <button class="close" data-close>▲ Chiudi</button>
@@ -483,10 +479,11 @@ function ask(msg,fn,yes){$('dmsg').textContent=msg;$('dyes').textContent=yes||'C
 $('dno').onclick=()=>$('dlg').classList.remove('on');
 $('dyes').onclick=()=>{$('dlg').classList.remove('on');onYes&&onYes()};
 
-let amt=0.5;   /* cifra scelta: sempre multiplo di 0,50 € */
-function setAmt(v){amt=Math.min(500,Math.max(0.5,Math.round(v*2)/2));render()}
 function move(sign){
-  changePlayer(open,p=>p.hist.push({v:sign*amt,t:Date.now()}));
+  const inp=$('amt');const v=parseFloat(String(inp.value).replace(',','.'));
+  if(!(v>0)){inp.focus();return}
+  changePlayer(open,p=>p.hist.push({v:sign*r2(v),t:Date.now()}));
+  setTimeout(()=>{const i=$('amt');if(i)i.focus()},0);
 }
 $('offNew').onclick=()=>{const day=ymd(new Date());const g={id:uid(),day,created:Date.now(),name:gameName(offGames,day),players:[]};offGames.push(g);saveOff();go('off',g.id)};
 const backFromGame=()=>go(view==='off'?'offList':'onList');
@@ -519,12 +516,12 @@ document.addEventListener('click',e=>{
   if(t.dataset.tog){open=open===t.dataset.tog?null:t.dataset.tog;render();return}
   if('close' in t.dataset){open=null;render();return}
   if(t.dataset.m){move(+t.dataset.m);return}
-  if(t.dataset.q){setAmt(+t.dataset.q);return}
-  if(t.dataset.step){setAmt(amt+(+t.dataset.step));return}
+  if(t.dataset.q){$('amt').value=t.dataset.q;return}
   if('undo' in t.dataset){changePlayer(open,p=>p.hist.pop());return}
   if('del' in t.dataset&&view==='off'){const g=offGames.find(x=>x.id===cur),p=g.players.find(x=>x.id===open);
     ask(`Rimuovere ${p.name} e la sua cronologia?`,()=>{g.players=g.players.filter(x=>x!==p);open=null;saveOff();render()},'Rimuovi')}
 });
+$('vGame').addEventListener('keydown',e=>{if(e.target.id==='amt'&&e.key==='Enter'){e.preventDefault();move(1)}});
 
 render();
 try{
