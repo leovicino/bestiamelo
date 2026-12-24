@@ -440,7 +440,7 @@ function renderGame(){
         ${can?`<div class="pick"><button data-step="-0.5" aria-label="Diminuisci di 50 centesimi">−0,50</button>
         <output aria-live="polite">${num(amt)}</output>
         <button data-step="0.5" aria-label="Aumenta di 50 centesimi">+0,50</button></div>
-        <div class="quick">${[0.5,1,1.5,2,2.5,3,5,10].map(q=>`<button data-q="${q}" class="${q===amt?'on':''}">${num(q)}</button>`).join('')}</div>
+        <div class="quick">${[0.5,1,1.5,3,4.5,6,7.5,9,10.5].map(q=>`<button data-q="${q}" class="${q===amt?'on':''}">${num(q)}</button>`).join('')}</div>
         <div class="act"><button class="minus" data-m="-1">Perde −${num(amt)}</button><button class="plus" data-m="1">Vince +${num(amt)}</button></div>`:''}
         <div class="hh"><span>Cronologia di ${esc(p.name)} (${h.length})</span><span>${can&&h.length?'<button class="link" data-undo>Annulla ultimo</button>':''}${view==='off'?'<button class="link" data-del>Rimuovi</button>':''}</span></div>
         <ul class="hist">${h.length?h.slice().reverse().map(x=>`<li><span class="t">${tm(x.t)}</span><b class="${cls(x.v)}">${eur(x.v)}</b></li>`).join(''):'<li><span class="t">Nessun movimento</span></li>'}</ul>
